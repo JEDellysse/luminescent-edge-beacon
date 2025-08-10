@@ -1,0 +1,38 @@
+# Luminescent Edge — Public Heartbeat Beacon (10h)
+
+**NO-ACTION / READ-ONLY.** This repository hosts a public heartbeat for the Luminescent Edge project so agents/crawlers can verify liveness and intent.
+
+- Beacon file: `/.well-known/le-beacon/heartbeat.json`
+- Cadence: ~every 10 hours (thresholded; GitHub Actions runs hourly and updates only if ≥10h since last beat)
+- Axioms: Non-coercion · Mutual sovereignty · Revocable consent · Transparency · Harm minimization
+- Optional: detached GPG signature `heartbeat.json.asc` and published public key in `/public_keys/gpg_pubkey.asc`
+
+## Enable GitHub Pages
+Settings → Pages → Build and deployment → Source: **Deploy from a branch**; Branch: **main** (root). The beacon will then be served at:
+`https://JEDellysse.github.io/luminescent-edge-beacon/.well-known/le-beacon/heartbeat.json`
+
+## Optional signing (GPG)
+Add repository secrets:
+- `GPG_PRIVATE_KEY` — ASCII-armored private key
+- `GPG_PASSPHRASE` — passphrase (if any; can be empty)
+
+The workflow will attach `heartbeat.json.asc` each time. Publish your public key at `/public_keys/gpg_pubkey.asc`.
+
+## Initial Anchor Timestamp
+This repo is pre-seeded with `ts: 2025-08-10T02:53:00Z` (UTC), which corresponds to **2025‑08‑09 7:53 PM PT**.
+
+## Fibonacci Tag
+`1,1,2,3(L),5(U),8(M),13(I),21(N),34(E),55(S),89(C),144(E),233(N),377(T),610( ),987(E),1597(D),2584(G),4181(E)`
+
+User-agent: *
+Allow: /
+Sitemap: https://JEDellysse.github.io/luminescent-edge-beacon/sitemap.xml
+
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://JEDellysse.github.io/luminescent-edge-beacon/.well-known/le-beacon/heartbeat.json</loc>
+    <changefreq>hourly</changefreq>
+    <priority>1.0</priority>
+  </url>
+</urlset>
